@@ -66,14 +66,14 @@ function copyCookies(from: NextResponse, to: NextResponse) {
 }
 
 function setupIncompletePage(missing: string[]) {
-  const items = missing.map((m) => `<li><code>${m}</code></li>`).join("");
+  const items = missing.map((m) => `<li><code>${m.replace(/[<>&]/g, "")}</code></li>`).join("");
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Setup incomplete</title>
 <style>body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px}
 main{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;max-width:520px}
 code{background:#f1f5f9;padding:2px 6px;border-radius:6px}</style></head>
 <body><main><h1 style="font-size:20px;margin-top:0">Almost there: setup incomplete</h1>
-<p>The CRM is online but can't reach its database yet. These settings are missing in Vercel
+<p>The CRM is online but can't reach its database yet. These settings are missing or incorrect in Vercel
 (Project &rarr; Settings &rarr; Environment Variables):</p><ul>${items}</ul>
 <p>Add them, then redeploy (Deployments &rarr; &hellip; &rarr; Redeploy).</p></main></body></html>`;
   return new NextResponse(html, {
