@@ -1,0 +1,9 @@
+<h2>You're invited to the Employee Benefits CRM</h2>
+<p>You have been invited to join the team's CRM. Click the button below to accept and set your password.</p>
+<p>
+  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=invite&next=/set-password"
+     style="display:inline-block;padding:10px 18px;background:#1d3fd8;color:#ffffff;border-radius:8px;text-decoration:none;font-weight:600">
+    Accept invitation
+  </a>
+</p>
+<p style="color:#64748b;font-size:13px">If you weren't expecting this, you can ignore this email.</p>
